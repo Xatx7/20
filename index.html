@@ -1,237 +1,398 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>趣玩资源站</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap');
-  
-  body {
-	font-family: 'Noto Serif SC', serif;
-	background-color: #F7F0E6;
-	color: #4A3018;
-	margin: 0;
-	padding: 0;
-  }
-  
-  .hero-bg {
-	background-image: url('https://images.unsplash.com/photo-1614624532983-4ce03382d63d?q=80&w=2000&auto=format&fit=crop');
-	background-size: cover;
-	background-position: center right;
-	position: relative;
-  }
-  .hero-bg::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(to right, rgba(74,48,24,0.85) 0%, rgba(74,48,24,0.4) 40%, transparent 100%);
-  }
-  
-  .seal {
-	background: #C02C2C;
-	color: #FFF;
-	border-radius: 4px;
-	transform: rotate(-5deg);
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	font-weight: 900;
-	border: 2px solid #FFF;
-	box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-  }
-  
-  .glass-panel {
-	background: rgba(255, 250, 240, 0.85);
-	backdrop-filter: blur(8px);
-	border: 1px solid rgba(224, 213, 184, 0.6);
-	box-shadow: 0 4px 15px rgba(74, 30, 24, 0.05);
-  }
-  
-  .res-card {
-	background: #FFFAF0;
-	border: 1px solid #E0D5B8;
-	transition: all 0.2s;
-  }
-  .res-card:hover {
-	border-color: #C02C2C;
-	box-shadow: 0 4px 12px rgba(192, 44, 44, 0.1);
-	transform: translateY(-2px);
-  }
-  
-  .btn-red {
-	background: #C02C2C;
-	color: #FFF;
-	transition: 0.2s;
-  }
-  .btn-red:hover { background: #A02020; }
-  
-  .btn-gold {
-	background: #D49A45;
-	color: #FFF;
-	transition: 0.2s;
-  }
-  .btn-gold:hover { background: #B87A25; }
-  
-  .petal {
-	position: fixed;
-	top: -20px;
-	z-index: 50;
-	pointer-events: none;
-	animation: fall linear forwards;
-	border-radius: 50% 0 50% 0;
-	opacity: 0.6;
-  }
-  @keyframes fall {
-	to { transform: translateY(100vh) rotate(360deg); }
-  }
-</style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-<!-- 顶部导航 -->
-<div class="bg-[#F7F0E6] border-b border-[#E0D5B8] px-5 py-3 flex items-center justify-between sticky top-0 z-40">
-  <div class="flex items-center gap-3">
-	<div class="seal w-8 h-8 text-sm">趣玩</div>
-	<span class="font-bold text-xl tracking-wider">趣玩资源站</span>
-  </div>
-  <div class="flex gap-3 text-[#4A3018]">
-	<span>☐</span><span>📁</span><span>🔍</span><span>✕</span>
-  </div>
-</div>
-
-<!-- 古风大横幅 -->
-<div class="hero-bg h-[280px] w-full flex items-center px-8 relative overflow-hidden">
-  <div class="relative z-10 w-2/3">
-	<div class="flex items-center gap-3 mb-2">
-	  <div class="seal w-10 h-10 text-lg">中</div>
-	  <h1 class="text-[#F7F0E6] text-4xl font-black tracking-widest">趣玩资源站</h1>
-	</div>
-	<p class="text-[#E0D5B8] text-sm leading-relaxed mt-4 max-w-md">
-	  各类学习资源，素材更新<br>
-	  学习资料、软件、工具、定期素材合集，限时免费开放
-【资源珍贵请尽快转存 以免失效】
-	</p>
-  </div>
-</div>
-
-<!-- 主体内容 -->
-<div class="flex-1 px-5 py-5 max-w-6xl mx-auto w-full -mt-10 relative z-20">
-  
-  <!-- 外卖红包 -->
-  <div class="glass-panel rounded-xl p-4 mb-4 flex flex-wrap gap-4 items-center justify-between">
-	<div class="flex items-center gap-3">
-	  <div class="bg-[#D49A45] text-white p-2 rounded-lg">🛡</div>
-	  <div>
-		<div class="font-bold text-[#4A3018]">每日外卖红包</div>
-		<div class="text-xs text-[#666]">美团｜饿了么｜淘宝闪购</div>
-	  </div>
-	</div>
-	<a href="https://link3.cc/xatx6" target="_blank" class="btn-red px-6 py-2 rounded-lg text-sm font-bold shadow-md">去领券</a>
-  </div>
-
-  <!-- 每日资源更新汇总 -->
-  <div class="glass-panel rounded-xl p-4 mb-6 flex flex-wrap gap-4 items-center justify-between">
-	<div class="flex items-center gap-3">
-	  <div class="seal w-10 h-10 text-sm !rounded-full">聚宝</div>
-	  <div>
-		<div class="font-bold text-[#C02C2C]">每日资源更新汇总</div>
-		<div class="text-xs text-[#666]">学习资料、软件工具、模板素材持续整理</div>
-	  </div>
-	</div>
-	<a href="https://link3.cc/love77" target="_blank" class="btn-red px-6 py-2 rounded-lg text-sm font-bold shadow-md">领取</a>
-  </div>
-
-  <!-- 搜索 -->
-  <div class="mb-4 flex items-center gap-2 border-b-2 border-[#D49A45] pb-2">
-	<span class="text-[#C02C2C] text-xl">•</span>
-	<h2 class="text-xl font-bold">素材合集</h2>
-	<input type="text" id="searchInput" placeholder="搜索 Input..." class="ml-auto bg-transparent border-none outline-none text-sm text-[#666] w-40">
-  </div>
-
-  <!-- 卡片网格 -->
-  <div id="resourceList" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"></div>
-
-  <!-- 分页 -->
-  <div class="flex justify-center items-center gap-4 mt-6">
-	<button id="prevBtn" class="btn-gold px-5 py-1.5 rounded-lg text-sm font-bold">上一页</button>
-	<span id="pageInfo" class="text-sm text-[#666]"></span>
-	<button id="nextBtn" class="btn-red px-5 py-1.5 rounded-lg text-sm font-bold">下一页</button>
-  </div>
-
-  <!-- 底部 -->
-  <div class="mt-10 pt-5 border-t border-[#E0D5B8] text-center">
-	<p class="text-xs text-[#999]">外卖链接为 CPS 推广链接，本站仅展示合规资源，请遵守相关法律法规</p>
-  </div>
-</div>
-
-<script>
-// 花瓣
-function createPetal() {
-  const p = document.createElement('div');
-  p.className = 'petal';
-  p.style.left = Math.random()*100+'vw';
-  const s = 10+Math.random()*10;
-  p.style.width = s+'px';
-  p.style.height = s+'px';
-  p.style.background = ['#F8BBD0','#FCE4EC','#FFF9C4'][Math.floor(Math.random()*3)];
-  p.style.animationDuration = (8+Math.random()*5)+'s';
-  document.body.appendChild(p);
-  setTimeout(()=>p.remove(), 12000);
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>人间百宝箱 · 免费资源随时存</title>
+  <meta name="description" content="各类学习资料，素材更新。学习资料、软件、工具、定期素材合集">
+  <style>
+:root{
+  --sea:#E8620A;--sea2:#F5900F;--gold:#FFC53D;--ink:#241306;
+  --bg:#f6f3ee;--card:#ffffff;--line:#efe5d6;--muted:#8a785f;
+  --shadow:0 4px 20px rgba(160,100,40,.07);
+  --shadowH:0 10px 28px rgba(160,100,40,.14);
+  --r:16px;
+  --dockH:58px;
+  /* ★背景图：第一行网图(线上)，第二行 bg.jpg(本地同目录)，都挂了显示 --sea 橙色 */
+  --pic:url("https://images.pexels.com/photos/39234052/pexels-photo-39234052.jpeg?w=1280&q=80"),
+	   url("bg.jpg");
 }
-setInterval(createPetal, 800);
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;margin:0;
+  padding-bottom:calc(var(--dockH) + env(safe-area-inset-bottom) + 10px)}
+a{text-decoration:none;color:inherit}
+::selection{background:#ffd24d;color:#3d2200}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes shine{0%,60%{left:-60%}100%{left:120%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px}
+section{padding:22px 0}
+.h2{font-size:18px;font-weight:900;letter-spacing:0;margin:6px 0 13px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.h2 .bar{width:3.5px;height:17px;border-radius:3px;background:linear-gradient(180deg,#ffc152,#e8620a);box-shadow:0 2px 6px rgba(232,98,10,.4)}
+.h2 small{font-size:10.5px;font-weight:700;letter-spacing:.3px;background:#fbeeda;color:#a06a1e;padding:2px 8px;border-radius:999px}
 
-// ✅ 资源数据（已修复 url + 去掉 confirm）
-const resourceData = [
-  { t:"单机游戏合集", s:"断网可玩", url:"https://pan.xunlei.com/s/VP2pOLeE-cBym3uJIKaFKhDsA1?pwd=v7z4#" },
-  { t:"天涯神贴", s:"电子书", url:"https://pan.xunlei.com/s/VOyt5uXrFoe8HH0Zc9-xSPqzA1?pwd=mcx8#" },
-  { t:"免费追剧app", s:"看剧无忧", url:"https://pan.xunlei.com/s/VP3doKJJUbNXTyBRNnrLgTkSA1?pwd=dkmr#" },
-  { t:"学习资料库", s:"电子课本", url:"https://pan.xunlei.com/s/VP3dozaGz-FP-OGEYM9S9cXMA1?pwd=znwn#" },
-  { t:"高清壁纸合集", s:"手机壁纸", url:"https://pan.xunlei.com/s/VP3dpqNKvu6X32VLAXZ5YiKEA1?pwd=2vmi#" },
-  { t:"中国历代名画大全", s:"名画", url:"https://pan.xunlei.com/s/VP3dr-Sx9Aal4TB0WPM53yDPA1?pwd=gk3i#" },
-  { t:"AI指令提示词", s:"AI提示词", url:"https://pan.xunlei.com/s/VOyt56j8ZspBs88sEvIkcSBuA1?pwd=tk32#" },
-  { t:"学霸笔记类资料汇总", s:"学霸笔记", url:"https://pan.xunlei.com/s/VP3dsYJL3hvB_p9AwONFUlzdA1?pwd=4y9q#" },
-  { t:"绝版古籍大全", s:"绝版电子书", url:"https://pan.xunlei.com/s/VP3dsxkmBHWoSkWQ9pzcYTnfA1?pwd=jmmj#" },
-  { t:"简历模板", s:"必备资源", url:"https://pan.xunlei.com/s/VP3dtB_931f4Uoe-M9WPnn-0A1?pwd=x3fi#" }
+/* ★脚本报错条 */
+#errBar{display:none;position:relative;z-index:999;background:#d93025;color:#fff;font-size:12px;
+  padding:10px 14px;line-height:1.6;word-break:break-all}
+#errBar b{font-weight:800}
+
+/* ===== 大海日落 横幅 ===== */
+.sea{position:relative;height:56.25vw;max-height:520px;min-height:290px;overflow:hidden;background:#E8620A}
+.sea .ph{position:absolute;inset:0;z-index:2;background-image:var(--pic);background-size:cover;background-position:center 55%}
+.sea .veil{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,rgba(30,16,4,.44) 0,rgba(30,16,4,.26) 26%,rgba(30,16,4,0) 46%)}
+.sea::after{content:"";position:absolute;left:0;right:0;bottom:0;height:78px;z-index:3;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(246,243,238,0) 0,rgba(246,243,238,.3) 48%,rgba(246,243,238,.78) 100%)}
+.sea .heroIn{position:absolute;left:5.5%;bottom:8%;z-index:5;max-width:310px;padding:0}
+.sea .card{background:0 0;border:0;box-shadow:none;padding:0;text-align:left;animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.kicker{display:inline-block;font-size:9px;letter-spacing:2.6px;font-weight:700;color:rgba(255,226,160,.92);
+  margin-bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,214,120,.3);text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.sea .heroIn h1{font-size:29px;line-height:1.15;letter-spacing:2px;font-weight:800;color:#fff;margin:0;
+  text-shadow:0 2px 4px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.45)}
+.sea .heroIn h1 em{font-style:normal;display:block;clear:both;float:none;margin:2px 0 0 -2px;text-align:left;
+  letter-spacing:4px;font-size:1.15em;font-weight:800;
+  background:linear-gradient(96deg,#fff3c8 0,#ffd970 30%,#ffae32 62%,#ff8c05 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(255,146,0,.35))}
+.sea .heroIn .sub{margin:8px 0 0;font-size:11.5px;line-height:1.8;letter-spacing:1px;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.sea .heroIn .sub b{color:#ffd659;font-weight:800}
+.goBtn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 20px;border-radius:20px;
+  font-size:11.5px;font-weight:800;letter-spacing:1.5px;color:#3d2200;
+  background:linear-gradient(93deg,rgba(255,210,77,.95),rgba(255,149,0,.95));
+  box-shadow:0 4px 14px rgba(255,150,0,.35),inset 0 1px 0 rgba(255,255,255,.5);
+  animation:floaty 3.2s ease-in-out infinite;transition:transform .18s,box-shadow .18s}
+.goBtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,150,0,.45)}
+.goBtn::after{content:"↓";font-size:13px}
+@media(min-width:768px){
+  .sea .heroIn h1{font-size:40px!important;letter-spacing:3px}
+  .sea .heroIn h1 em{letter-spacing:5px!important}
+  .sea .heroIn .card{max-width:380px}
+  .sea .heroIn .sub{font-size:12.5px}
+}
+
+/* ===== 红包卡 ===== */
+.cps{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;min-height:76px}
+.cp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 13px 12px;
+  display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 10px rgba(160,100,40,.06);
+  transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.cp:hover{transform:translateY(-3px);box-shadow:var(--shadowH);border-color:#f6d9ac}
+.cp::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#ffd24d,#ff9500);opacity:.9}
+.cp.hot::before{height:4px;background:linear-gradient(90deg,#ffb43d,#ff5e00)}
+.cp .t{font-weight:800;font-size:14.5px;letter-spacing:-.3px}
+.cp .d{font-size:11.5px;color:var(--muted);line-height:1.5}
+.cp .go{margin-top:auto;align-self:flex-start;background:linear-gradient(93deg,#ffd24d,#ff9500);color:#4a2a00;
+  font-size:11px;font-weight:800;padding:6px 14px;border-radius:20px;box-shadow:0 2px 6px rgba(255,150,0,.25)}
+.cp.hot .go{background:linear-gradient(93deg,#ffb43d,#ff7a00);color:#fff}
+.cp .fire{position:absolute;right:0;top:0;background:linear-gradient(135deg,#ff5e00,#ff9500);color:#fff;
+  font-weight:800;padding:2px 7px;border-radius:0 10px 0 8px;font-size:9.5px}
+@media(min-width:768px){.cps{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== 资源列表 ===== */
+.pgBox{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(160,100,40,.07)}
+.tools{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--line);align-items:center}
+.tools input{flex:1;min-width:110px;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;
+  font-size:12.5px;outline:0;background:#fbf6ee;transition:.18s;color:var(--ink)}
+.tools input:focus{border-color:var(--sea2);background:#fff;box-shadow:0 0 0 3px rgba(245,144,15,.1)}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 10px 10px;
+  border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;justify-content:flex-start}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap;font-size:11px;padding:4.5px 10px;border-radius:999px;
+  background:#fbe7d4;color:var(--sea);font-weight:700;cursor:pointer;border:1px solid transparent;user-select:none;transition:.18s}
+.chip:hover{background:#fbdcc0}
+.chip.on{background:linear-gradient(93deg,var(--sea),var(--sea2));color:#fff;box-shadow:0 2px 8px rgba(232,98,10,.35)}
+.cnt{font-size:11px;color:var(--muted);padding:8px 14px 0}
+.list{padding:2px 0;min-height:60px}
+.pgRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;
+  margin:0 2px;border-radius:10px;transition:transform .16s,box-shadow .16s,background .16s}
+.pgRow:hover{background:linear-gradient(90deg,#fff7ea,#fff);transform:translateY(-2px);box-shadow:0 6px 18px rgba(180,110,40,.12)}
+.pgRow+.pgRow{border-top:1px solid #f6eee1}
+.pgRow .ico{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;background:linear-gradient(140deg,#ffe7c9,#fff2dd);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 5px rgba(200,130,50,.1)}
+.pgRow .tx{flex:1;min-width:0}
+.pgRow .n{font-size:13.5px;font-weight:800;line-height:1.35;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgRow .n small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 获取资源按钮：扫光胶囊，按分类变色 */
+.pgRow .b{flex:none;position:relative;overflow:hidden;background:linear-gradient(93deg,var(--sea),var(--sea2));
+  color:#fff!important;font-size:11px;font-weight:800;letter-spacing:.5px;padding:7px 15px;border-radius:20px;
+  box-shadow:0 3px 8px rgba(232,98,10,.26),inset 0 1px 0 rgba(255,255,255,.28);white-space:nowrap;transition:transform .16s}
+.pgRow .b.b-gold{background:linear-gradient(93deg,#FFC53D,#F5900F);color:#4a2a00!important;box-shadow:0 3px 8px rgba(255,180,40,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.pgRow .b::after{content:"";position:absolute;top:0;left:-60%;width:34%;height:100%;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
+  transform:skewX(-20deg);animation:shine 5s ease-in-out infinite}
+.pgRow .b:active{transform:scale(.94)}
+.more{padding:11px;text-align:center;font-size:12.5px;font-weight:800;color:var(--sea);
+  cursor:pointer;user-select:none;border-top:1px solid var(--line);background:#fdfaf5;transition:.15s}
+.more:hover{background:#fbe7d4}
+.pager{display:flex;justify-content:center;align-items:center;gap:16px;padding:13px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);background:#fdfaf5}
+.pager a{cursor:pointer;color:var(--sea2);font-weight:800;user-select:none;padding:3px 8px;border-radius:8px;transition:.15s}
+.pager a:not(.dis):hover{background:#fbe7d4}
+.pager a.dis{color:#cebda7;cursor:default}
+
+/* ===== 悬浮底栏 ===== */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;
+  box-shadow:0 -2px 14px rgba(0,0,0,.05);height:calc(var(--dockH) + env(safe-area-inset-bottom))}
+.dock input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;color:var(--muted);background:#f7f9f8}
+.dock button{flex:none;background:linear-gradient(93deg,var(--sea),var(--sea2));color:#fff;border:0;
+  border-radius:9px;padding:9px 16px;font-size:12.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+
+/* ===== toast ===== */
+.toast{position:fixed;left:50%;top:38%;transform:translateX(-50%) translateY(-8px) scale(.96);
+  background:rgba(24,15,8,.94);color:#fff;padding:13px 24px;border-radius:14px;display:flex;
+  flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.3);
+  z-index:99;opacity:0;transition:.26s;pointer-events:none;max-width:78vw}
+.toast b{font-size:14px;font-weight:800}
+.toast span{font-size:11.5px;color:#ffd88a;line-height:1.5}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+
+/* ===== ★收藏提示气泡：固定在底栏正上方 ===== */
+.copyHint{position:fixed;left:10px;right:10px;bottom:calc(var(--dockH) + env(safe-area-inset-bottom) + 7px);
+  z-index:60;max-width:308px;margin:0 auto;background:rgba(42,26,12,.93);color:#fff;border-radius:11px;
+  padding:7px 26px 7px 10px;box-shadow:0 5px 18px rgba(0,0,0,.24);border:1px solid rgba(255,205,110,.3);
+  font-size:11px;line-height:1.5;animation:popIn .26s ease both;backdrop-filter:blur(5px)}
+.copyHint[hidden]{display:none}
+.copyHint .ht{font-weight:800;color:#ffd659;font-size:11px;margin:0 0 1px;display:block;letter-spacing:.3px}
+.copyHint .hx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+  border:0;background:0 0;color:rgba(255,220,160,.7);font-size:14px;line-height:1;cursor:pointer;padding:0}
+.copyHint::after{content:"";position:absolute;right:30px;top:100%;border:5px solid transparent;
+  border-top-color:rgba(42,26,12,.93);margin-top:-1px}
+@media(min-width:768px){
+  .copyHint{left:auto;right:14px;max-width:250px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+ </head>
+ <body>
+  <!-- ★脚本出错时自动显示，方便定位 -->
+  <div id="errBar"></div>
+  <!-- ===== 大海日落 横幅 ===== -->
+  <div class="sea" id="top">
+   <div class="ph"></div>
+   <div class="veil"></div>
+   <div class="heroIn">
+    <div class="card">
+     <span class="kicker">✦ 免费资源 · 每日更新</span>
+     <h1><span class="l1">人间</span><em class="l2">百宝箱</em></h1>
+     <div class="sub">
+      各类学习资料，素材更新
+      <br>
+      学习资料、软件、工具、定期素材合集，限时免费开放
+      <br>
+      <b>【资源珍贵请尽快转存 以免失效】</b>
+     </div>
+     <a class="goBtn" href="#cp">往下滑</a>
+    </div>
+   </div>
+  </div>
+  <div class="wrap">
+   <section id="cp">
+    <div class="h2">
+     <span class="bar"></span>🛡 每日外卖红包 <small>美团｜饿了么｜淘宝闪购</small>
+    </div>
+    <div class="cps" id="cpList"></div>
+   </section>
+   <section>
+    <div class="h2">
+     <span class="bar"></span>每日更新汇总 <small>学习资料、软件工具、模板素材持续整理</small>
+    </div>
+    <div class="pgBox">
+     <div class="tools">
+      <input id="q" placeholder="🔍 搜索资源…" autocomplete="off">
+     </div>
+     <div class="chips" id="chips"></div>
+     <div class="cnt" id="cnt"></div>
+     <div class="list" id="list"></div>
+     <div class="more" id="more" hidden>↓ 加载更多</div>
+     <div class="pager">
+      <a id="prev">上一页</a><span id="pgInfo">第1页/1页</span><a id="next">下一页</a>
+     </div>
+    </div>
+   </section>
+  </div>
+  <div class="toast" id="toast">
+   <b>✅ 已复制</b><span>发给朋友或收藏，都不迷路</span>
+  </div>
+  <!-- ★收藏提示气泡：不需要就把这段整个删掉 -->
+  <div class="copyHint" id="copyHint" hidden>
+   <button class="hx" id="hintClose" type="button" aria-label="关闭">×</button>
+   <span class="ht">🔗 快发给朋友吧</span> 或者收藏起来，好资源随时回来翻
+  </div>
+  <div class="dock">
+   <input id="site" value="tbtxb.com" readonly onclick="this.select()" title="点一下全选">
+   <button id="cpBtn" type="button" onclick="cp()">复制本站</button>
+  </div>
+  <script>
+/* ===== ① 红包区 ===== */
+var DEFAULT_CP=[
+  {n:"淘宝闪购大红包",d:"官方入口 · 天天可领",u:"https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?star_id=9249&slk_force_set_request=true&scene=79c3e86933ac4ac6bc1fba486c241ddb",hot:1},
+  {n:"美团外卖大红包",d:"官方入口 · 点击直接领",u:"http://dpurl.cn/iYNIWktz"},
+  {n:"淘宝闪购夜宵专享会场",d:"官方入口 · 点击直接领",u:"https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?star_id=8706&slk_force_set_request=true&alsc_exsrc=ES0007485972&scene=a322445b6f6f4252915b185ded0810d7"},
+  {n:"淘宝闪购叠加红包",d:"满减通用 · 秒到账",u:"https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?star_id=8339&slk_force_set_request=true&tfPos=h5&alsc_exsrc=ES0007076172&scene=97f5442c1de64bc192e86543f18e61ae"}
 ];
 
-const pageSize = 8;
-let cur = 1, list = [...resourceData];
+/* ===== ② 后台加资源：照格式加行，条数无上限 =====
+   n 名称 / u 链接 / s 备注 / t 分类（可留空自动识别）
+   分类可选：学习 软件 素材 电子书 壁纸 游戏 AI 其他
+   t 填 素材|壁纸|电子书 → 金黄"获取资源"；其余 → 橙红"立即领取"   */
+var MY_ITEMS=[
+  /* {n:"四六级真题合集",u:"https://pan.xunlei.com/s/xxxxxx?pwd=abcd#",s:"含听力",t:"学习"}, */
+   {n:"优质资源合集",u:"https://pan.baidu.com/s/1fN_JaKlFZOq2y99Er9b9mA?pwd=uzb5 ",s:"含听力",t:"学习"}, 
+];
 
+/* ===== ③ 内置资源 ===== */
+var DEFAULT_RES=[
+  {n:"单机游戏合集",u:"https://pan.xunlei.com/s/VP2pOLeE-cBym3uJIKaFKhDsA1?pwd=v7z4#",s:"断网可玩",t:"游戏"},
+  {n:"天涯神贴",u:"https://pan.xunlei.com/s/VOyt5uXrFoe8HH0Zc9-xSPqzA1?pwd=mcx8#",s:"电子书",t:"电子书"},
+  {n:"免费追剧app",u:"https://pan.xunlei.com/s/VP3doKJJUbNXTyBRNnrLgTkSA1?pwd=dkmr#",s:"看剧无忧",t:"软件"},
+  {n:"学习资料库",u:"https://pan.xunlei.com/s/VP3dozaGz-FP-OGEYM9S9cXMA1?pwd=znwn#",s:"电子课本",t:"学习"},
+  {n:"高清壁纸合集",u:"https://pan.xunlei.com/s/VP3dpqNKvu6X32VLAXZ5YiKEA1?pwd=2vmi#",s:"手机壁纸",t:"壁纸"},
+  {n:"中国历代名画大全",u:"https://pan.xunlei.com/s/VP3dr-Sx9Aal4TB0WPM53yDPA1?pwd=gk3i#",s:"名画",t:"素材"},
+  {n:"AI指令提示词",u:"https://pan.xunlei.com/s/VOyt56j8ZspBs88sEvIkcSBuA1?pwd=tk32#",s:"AI提示词",t:"AI"},
+  {n:"学霸笔记类资料汇总",u:"https://pan.xunlei.com/s/VP3dsYJL3hvB_p9AwONFUlzdA1?pwd=4y9q#",s:"学霸笔记",t:"学习"},
+  {n:"绝版古籍大全",u:"https://pan.xunlei.com/s/VP3dsxkmBHWoSkWQ9pzcYTnfA1?pwd=jmmj#",s:"绝版电子书",t:"电子书"},
+  {n:"简历模板",u:"https://pan.xunlei.com/s/VP3dtB_931f4Uoe-M9WPnn-0A1?pwd=x3fi#",s:"必备资源",t:"素材"}
+];
+
+var ICO={"学习":"📚","软件":"💿","素材":"🎨","电子书":"📖","壁纸":"🖼️","游戏":"🎮","AI":"🤖","提示词":"🤖","其他":"📦"};
+var GOLD=["素材","壁纸","电子书"];
+var PAGE=8,shown=PAGE,cur=1,list=[],cat="全部";
+
+function $(t){return document.getElementById(t)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function enc(u){return String(u||"#").replace(/"/g,"%22")}
+
+function autoCat(t,e,n){
+  var a=(String(t||"")+" "+String(n||"")+" "+String(e||"")).toLowerCase();
+  function r(L){for(var i=0;i<L.length;i++){if(a.indexOf(L[i])>-1)return true}return false}
+  if(r(["ai","提示词","prompt","大模型","chatgpt","gpt","文心","豆包","deepseek","人工智能"]))return"AI";
+  if(r(["游戏","单机","手游","存档","攻略","steam","原神","switch"]))return"游戏";
+  if(r(["壁纸","锁屏","头像","高清图","桌面背景"]))return"壁纸";
+  if(r(["电子书","小说","书籍","古籍","名著","神贴","有声书"]))return"电子书";
+  if(r(["学习","资料","课本","教材","笔记","学霸","题库","课程","网课","考研","英语","四六级","试卷","真题","教程","讲义","考试","复习"]))return"学习";
+  if(r(["软件","app","应用","工具","播放器","追剧","安装包","插件"]))return"软件";
+  if(r(["模板","素材","名画","插画","设计","海报","简历","ppt","字体","音效","封面","图标"]))return"素材";
+  return"其他";
+}
+function DATA(){
+  var base=[];
+  for(var i=0;i<MY_ITEMS.length;i++){var it=MY_ITEMS[i];if(it&&String(it.u||"").trim())base.push(it)}
+  base=base.concat(DEFAULT_RES);
+  return base.map(function(i){var o={};for(var k in i){o[k]=i[k]}if(!String(o.t||"").trim())o.t=autoCat(o.n,o.u,o.s);return o});
+}
+function renderCp(){
+  var n=$("cpList");if(!n)return;
+  n.innerHTML=DEFAULT_CP.map(function(i){
+	return '<a class="cp'+(i.hot?" hot":"")+'" href="'+enc(i.u)+'" target="_blank" rel="noopener">'+
+	  (i.hot?'<span class="fire">HOT</span>':"")+
+	  '<div class="t">'+esc(i.n)+'</div><div class="d">'+esc(i.d||"")+'</div>'+
+	  '<span class="go">'+(i.hot?"立即领取":"领取券")+'</span></a>';
+  }).join("");
+}
 function render(){
-  const wrap = document.getElementById('resourceList');
-  const start = (cur-1)*pageSize;
-  const data = list.slice(start, start+pageSize);
-  
-  wrap.innerHTML = data.map((i, idx) => {
-	const isRed = (start+idx)%4 < 2;
-	return `
-	  <div class="res-card p-4 rounded-lg flex flex-col h-full">
-		<h4 class="font-bold text-[#4A3018] text-base">${i.t}</h4>
-		<p class="text-xs text-[#888] mt-1 mb-4">（${i.s}）</p>
-		<a href="${i.url}" target="_blank" class="${isRed?'btn-red':'btn-gold'} block w-full text-center py-1.5 rounded text-sm font-bold mt-auto">
-		  ${isRed?'领取券':'获取资源'}
-		</a>
-	  </div>`;
-  }).join('');
-  
-  const tp = Math.max(1, Math.ceil(list.length/pageSize));
-  document.getElementById('pageInfo').innerText = `第${cur}页/${tp}页`;
-  document.getElementById('prevBtn').disabled = cur<=1;
-  document.getElementById('nextBtn').disabled = cur>=tp;
+  var kw=($("q").value||"").toLowerCase();
+  var all=DATA();
+  list=all.filter(function(i){
+	var okKw=!kw||String(i.n||"").toLowerCase().indexOf(kw)>-1||String(i.s||"").toLowerCase().indexOf(kw)>-1;
+	var okCat=(cat==="全部")||(i.t===cat);
+	return okKw&&okCat;
+  });
+  var counts={"全部":all.length};
+  all.forEach(function(i){counts[i.t]=(counts[i.t]||0)+1});
+  var cats=["全部","学习","软件","素材","电子书","壁纸","游戏","AI","其他"];
+  $("chips").innerHTML=cats.filter(function(c){return c==="全部"||counts[c]}).map(function(c){
+	return '<span class="chip'+(cat===c?" on":"")+'" data-c="'+c+'">'+c+(c==="全部"?"":" "+counts[c])+'</span>';
+  }).join("");
+  Array.prototype.forEach.call($("chips").children,function(el){
+	el.onclick=function(){cat=el.getAttribute("data-c");shown=PAGE;cur=1;render()};
+  });
+  $("cnt").textContent="共 "+list.length+" 条"+(list.length?"（已显示 "+Math.min(shown,list.length)+"）":"");
+  var wrap=$("list");
+  if(!list.length){
+	wrap.innerHTML='<div style="padding:26px 14px;text-align:center;color:#a8b0aa;font-size:12.5px">没有找到，换个词试试～</div>';
+	$("more").hidden=true;$("pgInfo").textContent="第1页/1页";$("prev").className="dis";$("next").className="dis";return;
+  }
+  var data=list.slice(0,shown);
+  wrap.innerHTML=data.map(function(i){
+	var isGold=GOLD.indexOf(i.t)>-1;
+	return '<div class="pgRow">'+
+	  '<div class="ico">'+(ICO[i.t]||"📦")+'</div>'+
+	  '<div class="tx"><div class="n">'+esc(i.n)+(i.s?'<small>'+esc(i.s)+'</small>':"")+'</div></div>'+
+	  '<a class="b'+(isGold?" b-gold":"")+'" href="'+enc(i.u)+'" target="_blank" rel="noopener">'+(isGold?"获取资源":"立即领取")+'</a>'+
+	  '</div>';
+  }).join("");
+  $("more").hidden=shown>=list.length;
+  var tp=Math.max(1,Math.ceil(list.length/PAGE));
+  cur=Math.floor((shown-1)/PAGE)+1;
+  $("pgInfo").textContent="第"+cur+"页/"+tp+"页";
+  $("prev").className=cur<=1?"dis":"";
+  $("next").className=cur>=tp?"dis":"";
+}
+function toast(t,s){
+  var el=$("toast");if(!el)return;
+  el.querySelector("b").textContent=t||"";
+  var sp=el.querySelector("span");if(sp)sp.textContent=s||"";
+  el.classList.add("on");setTimeout(function(){el.classList.remove("on")},1600);
+}
+function cp(){
+  var u=($("site")||{}).value||"tbtxb.com";
+  hideHint(1);
+  var done=function(){toast("✅ 已复制","发给朋友或收藏，都不迷路")};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+	navigator.clipboard.writeText(u).then(done,function(){fb(u,done)});
+  }else fb(u,done);
+}
+function fb(u,cb){
+  var i=document.createElement("input");
+  i.value=u;i.style.position="fixed";i.style.opacity=0;
+  document.body.appendChild(i);i.select();
+  try{document.execCommand("copy");cb()}catch(e){}
+  document.body.removeChild(i);
+}
+/* ===== 收藏气泡 ===== */
+var HK="qw_hint_day";
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function hideHint(perm){
+  var el=$("copyHint");if(!el)return;
+  el.hidden=true;
+  if(perm){try{localStorage.setItem(HK,today())}catch(e){}}
+}
+function showHint(){
+  var el=$("copyHint");if(!el)return;
+  el.hidden=false;
+  el.style.outline="2px dashed rgba(255,213,102,.9)";
+  setTimeout(function(){el.style.outline="none"},2500);
+  setTimeout(function(){hideHint(1)},20000);
 }
 
-document.getElementById('searchInput').addEventListener('input', e=>{
-  const k = e.target.value.toLowerCase();
-  list = resourceData.filter(i=>i.t.includes(k)||i.s.includes(k));
-  cur=1; render();
-});
-
-document.getElementById('prevBtn').onclick = ()=>{ if(cur>1){cur--;render()} };
-document.getElementById('nextBtn').onclick = ()=>{ const tp=Math.ceil(list.length/pageSize); if(cur<tp){cur++;render()} };
-
-render();
+/* ===== 启动 ===== */
+function boot(){
+  renderCp();
+  render();
+  $("q").addEventListener("input",function(){shown=PAGE;render()});
+  $("prev").onclick=function(){if(cur>1){shown=(cur-1)*PAGE;render();window.scrollTo({top:0,behavior:"smooth"})}};
+  $("next").onclick=function(){var tp=Math.ceil(list.length/PAGE);if(cur<tp){shown=cur*PAGE;render();window.scrollTo({top:0,behavior:"smooth"})}};
+  $("more").onclick=function(){shown+=PAGE;render()};
+  var hc=$("hintClose");
+  if(hc)hc.onclick=function(e){e.stopPropagation();hideHint(1)};
+  if($("copyHint"))$("copyHint").onclick=function(e){e.stopPropagation()};
+  showHint();
+}
+try{
+  boot();
+}catch(err){
+  var b=$("errBar");
+  b.style.display="block";
+  b.innerHTML="<b>页面脚本出错：</b>"+esc(err&&err.message)+"　（把这句截图发我即可定位）";
+}
+window.onerror=function(m,u,l,c){
+  var b=$("errBar");
+  b.style.display="block";
+  b.innerHTML="<b>脚本错误：</b>"+esc(m)+"　第"+l+"行";
+  return false;
+};
 </script>
-</body>
+ </body>
 </html>
